@@ -216,6 +216,12 @@ async def ship(ctx, user1: discord.Member = None, user2: discord.Member = None):
 
 @bot.event
 async def on_member_join(member):
+    role = discord.utils.get(member.guild.roles, name="✧ Отражение [Участник]")
+    if role:
+        try:
+            await member.add_roles(role)
+        except discord.Forbidden:
+            print("Нет прав для выдачи роли!")
     log_ch = get_log_channel(member.guild)
     if not log_ch:
         return
