@@ -3,7 +3,20 @@ from discord.ext import commands
 from datetime import datetime
 import random
 import os
+from threading import Thread
+from http.server import HTTPServer, BaseHTTPRequestHandler
 
+class PingHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"TWINS Bot is alive!")
+
+def run_web():
+    port = int(os.environ.get("PORT", 8080))
+    HTTPServer(("0.0.0.0", port), PingHandler).serve_forever()
+
+Thread(target=run_web, daemon=True).start()
 # Токен подтянется автоматически из настроек хостинга (Environment Variables)
 TOKEN = os.getenv("TOKEN")
 
